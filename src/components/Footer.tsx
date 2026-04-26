@@ -78,8 +78,7 @@ export default function Footer() {
         <div style={{ maxWidth: 1100, margin: "0 auto" }}>
 
           {/* Grid */}
-          <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr 1fr", gap: 48, marginBottom: 48 }}
-            className="grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
+          <div className="sp-grid-footer" style={{ marginBottom: 48 }}>
 
             {/* Brand */}
             <div>
@@ -153,7 +152,7 @@ export default function Footer() {
           </div>
 
           {/* Bottom bar */}
-          <div style={{
+          <div className="sp-footer-bottom" style={{
             borderTop: "1px solid var(--border)", paddingTop: 24,
             display: "flex", alignItems: "center", justifyContent: "space-between",
             flexWrap: "wrap", gap: 12,

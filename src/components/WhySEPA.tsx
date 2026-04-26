@@ -32,10 +32,10 @@ export default function WhySEPA() {
         </div>
 
         {/* Comparison Table */}
+        <div className="sp-compare-scroll" style={{ borderRadius: 16 }}>
         <div style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: 16, overflow: "hidden" }}>
           {/* Table Header */}
-          <div style={{
-            display: "grid", gridTemplateColumns: "1fr 1fr 1fr",
+          <div className="sp-compare-table" style={{
             background: "var(--navy-2)", borderBottom: "1px solid var(--border)", padding: "16px 24px",
           }}>
             <div style={{ fontSize: "0.75rem", fontWeight: 700, color: "var(--grey-2)", textTransform: "uppercase", letterSpacing: "1px" }}>Criteria</div>
@@ -45,8 +45,7 @@ export default function WhySEPA() {
 
           {/* Rows */}
           {rows.map((row, i) => (
-            <div key={i} style={{
-              display: "grid", gridTemplateColumns: "1fr 1fr 1fr",
+            <div key={i} className="sp-compare-table" style={{
               padding: "18px 24px", borderBottom: i < rows.length - 1 ? "1px solid var(--border)" : "none",
               background: i % 2 === 0 ? "transparent" : "rgba(255,255,255,0.02)",
             }}>
@@ -62,9 +61,10 @@ export default function WhySEPA() {
             </div>
           ))}
         </div>
+        </div>
 
         {/* Bottom stat */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 20, marginTop: 40 }}>
+        <div className="sp-grid-3" style={{ marginTop: 40 }}>
           {[
             { num: "90%", label: "of traders lose money without a system" },
             { num: "2×", label: "US Investing Champion — the methodology behind SEPA" },

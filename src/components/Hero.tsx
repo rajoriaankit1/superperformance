@@ -24,7 +24,7 @@ export default function Hero() {
       <div style={s.grid} />
 
       {/* Left Content */}
-      <div style={{ maxWidth: 620, position: "relative", zIndex: 2 }}>
+      <div className="sp-hero-content" style={{ maxWidth: 620, position: "relative", zIndex: 2 }}>
 
         {/* Tag */}
         <div style={{
@@ -55,7 +55,7 @@ export default function Hero() {
         </p>
 
         {/* Buttons */}
-        <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginBottom: 44 }}>
+        <div className="sp-hero-btns" style={{ display: "flex", gap: 14, flexWrap: "wrap", marginBottom: 44 }}>
           <a href="#pricing" style={{
             background: "var(--gold)", color: "#000", fontFamily: "var(--font-space)",
             fontWeight: 700, fontSize: "0.95rem", padding: "14px 28px",
@@ -81,7 +81,7 @@ export default function Hero() {
         </div>
 
         {/* Social proof */}
-        <div style={{ display: "flex", gap: 24, flexWrap: "wrap" }}>
+        <div className="sp-hero-badges" style={{ display: "flex", gap: 24, flexWrap: "wrap" }}>
           {[
             "Weekly VCP Watchlist",
             "Stage 2 NSE Screener",

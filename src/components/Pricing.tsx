@@ -87,8 +87,7 @@ export default function Pricing() {
         </div>
 
         {/* Cards */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 22 }}
-          className="grid-cols-1 md:grid-cols-3">
+        <div className="sp-grid-3">
           {plans.map((plan, i) => (
             <div key={i} style={{
               background: plan.featured ? "linear-gradient(160deg, rgba(240,165,0,0.07) 0%, var(--card) 50%)" : "var(--card)",

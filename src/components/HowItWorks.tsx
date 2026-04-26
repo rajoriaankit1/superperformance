@@ -46,8 +46,7 @@ export default function HowItWorks() {
         </div>
 
         {/* Steps */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 0, position: "relative" }}
-          className="grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
+        <div className="sp-grid-4" style={{ position: "relative" }}>
 
           {/* Connector line — desktop only */}
           <div className="hidden lg:block" style={{

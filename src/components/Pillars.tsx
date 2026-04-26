@@ -59,11 +59,7 @@ export default function Pillars() {
         </div>
 
         {/* Grid */}
-        <div style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(3,1fr)",
-          gap: 22,
-        }} className="grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+        <div className="sp-grid-3">
           {pillars.map((p, i) => (
             <div key={i} style={{
               background: "var(--card)", border: "1px solid var(--border)",

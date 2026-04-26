@@ -17,7 +17,7 @@
   --border-2:  #243554;
 }
 
-* { box-sizing: border-box; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 
 body {
@@ -37,6 +37,7 @@ h1, h2, h3, h4, h5 {
 ::-webkit-scrollbar-track { background: var(--navy); }
 ::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 3px; }
 
+/* ── Animations ── */
 @keyframes ticker {
   0%   { transform: translateX(0); }
   100% { transform: translateX(-50%); }
@@ -53,13 +54,164 @@ h1, h2, h3, h4, h5 {
   from { opacity: 0; transform: translateY(28px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-@keyframes shimmer {
-  0%   { background-position: -200% center; }
-  100% { background-position: 200% center; }
+
+.animate-ticker    { animation: ticker 40s linear infinite; }
+.animate-float     { animation: floatUp 4s ease-in-out infinite; }
+.animate-float-2   { animation: floatUp 4s ease-in-out 2s infinite; }
+.animate-pulse-dot { animation: pulseDot 2s ease infinite; }
+.animate-fade-up   { animation: fadeUp 0.7s ease forwards; }
+
+/* ── Responsive Grid Helpers ── */
+.sp-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+.sp-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.sp-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+.sp-grid-footer {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+}
+.sp-compare-table {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+}
+.sp-section-pad {
+  padding-top: 100px;
+  padding-bottom: 100px;
 }
 
-.animate-ticker   { animation: ticker 40s linear infinite; }
-.animate-float    { animation: floatUp 4s ease-in-out infinite; }
-.animate-float-2  { animation: floatUp 4s ease-in-out 2s infinite; }
-.animate-pulse-dot { animation: pulseDot 2s ease infinite; }
-.animate-fade-up  { animation: fadeUp 0.7s ease forwards; }
+/* ── Mobile Responsive ── */
+@media (max-width: 768px) {
+
+  /* Section padding */
+  .sp-section-pad {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+  section {
+    padding-left: 5% !important;
+    padding-right: 5% !important;
+  }
+
+  /* Grids → single column */
+  .sp-grid-4 {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0;
+  }
+  .sp-grid-3 {
+    grid-template-columns: 1fr !important;
+    gap: 16px;
+  }
+  .sp-grid-2 {
+    grid-template-columns: 1fr !important;
+    gap: 16px;
+  }
+  .sp-grid-footer {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 32px;
+  }
+
+  /* Comparison table — scrollable on mobile */
+  .sp-compare-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .sp-compare-table {
+    min-width: 600px;
+  }
+
+  /* Stats borders on 2-col */
+  .sp-stat-item:nth-child(2) {
+    border-right: none !important;
+  }
+  .sp-stat-item:nth-child(1),
+  .sp-stat-item:nth-child(2) {
+    border-bottom: 1px solid var(--border) !important;
+    padding-bottom: 20px !important;
+    margin-bottom: 4px;
+  }
+
+  /* Hero */
+  .sp-hero-content {
+    max-width: 100% !important;
+    text-align: center;
+  }
+  .sp-hero-btns {
+    justify-content: center !important;
+  }
+  .sp-hero-badges {
+    justify-content: center !important;
+  }
+
+  /* Pricing */
+  .sp-pricing-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px;
+  }
+
+  /* Testimonials */
+  .sp-testimonials-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px;
+  }
+
+  /* FAQ */
+  .sp-faq-item button {
+    padding: 16px 18px !important;
+  }
+
+  /* Footer */
+  .sp-footer-grid {
+    grid-template-columns: 1fr !important;
+    gap: 32px;
+  }
+  .sp-footer-bottom {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 16px !important;
+  }
+
+  /* Watchlist 2-col detail grid */
+  .sp-watchlist-meta {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* WhySEPA stat cards */
+  .sp-whysepa-stats {
+    grid-template-columns: 1fr !important;
+    gap: 12px;
+  }
+
+  /* HowItWorks */
+  .sp-howitworks-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px;
+  }
+
+  /* Pillars */
+  .sp-pillars-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sp-grid-4 {
+    grid-template-columns: 1fr !important;
+  }
+  .sp-grid-footer {
+    grid-template-columns: 1fr !important;
+    gap: 24px;
+  }
+}
