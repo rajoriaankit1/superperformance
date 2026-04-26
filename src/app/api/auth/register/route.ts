@@ -16,18 +16,21 @@ export async function POST(req: NextRequest) {
 
     const existing = await prisma.user.findUnique({ where: { email } });
     if (existing) {
-      return NextResponse.json({ error: "Account with this email already exists" }, { status: 409 });
+      return NextResponse.json({ error: "Account already exists. Please sign in." }, { status: 409 });
     }
 
-    const hashed = await bcrypt.hash(password, 12);
+    const hashed = await bcrypt.hash(password, 10);
 
-    const user = await prisma.user.create({
+    await prisma.user.create({
       data: { name, email, password: hashed, plan: "free" },
     });
 
-    return NextResponse.json({ success: true, userId: user.id }, { status: 201 });
-  } catch (err) {
-    console.error("Register error:", err);
-    return NextResponse.json({ error: "Something went wrong" }, { status: 500 });
+    return NextResponse.json({ success: true }, { status: 201 });
+  } catch (err: any) {
+    console.error("Register error:", err?.message ?? err);
+    return NextResponse.json(
+      { error: err?.message ?? "Registration failed. Please try again." },
+      { status: 500 }
+    );
   }
 }
