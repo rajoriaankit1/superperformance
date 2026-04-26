@@ -3,10 +3,13 @@ import Razorpay from "razorpay";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
-const razorpay = new Razorpay({
-  key_id:     process.env.RAZORPAY_KEY_ID!,
-  key_secret: process.env.RAZORPAY_KEY_SECRET!,
-});
+// Lazy init so build doesn't fail without real keys
+function getRazorpay() {
+  return new Razorpay({
+    key_id:     process.env.RAZORPAY_KEY_ID || "rzp_test_placeholder",
+    key_secret: process.env.RAZORPAY_KEY_SECRET || "placeholder",
+  });
+}
 
 const PLANS: Record<string, { amount: number; label: string }> = {
   momentum: { amount: 49900,  label: "Momentum Plan — ₹499/month" },
@@ -27,6 +30,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Create Razorpay order
+    const razorpay = getRazorpay();
     const order = await razorpay.orders.create({
       amount:   planConfig.amount,
       currency: "INR",
