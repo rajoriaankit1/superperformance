@@ -1,10 +1,9 @@
 import { PrismaClient } from "@prisma/client";
 import { Pool, neonConfig } from "@neondatabase/serverless";
 import { PrismaNeon } from "@prisma/adapter-neon";
-import ws from "ws";
 
-// Required for Neon serverless WebSocket support
-neonConfig.webSocketConstructor = ws;
+// Use fetch-based connection (no WebSocket) — works in all serverless environments
+neonConfig.poolQueryViaFetch = true;
 
 const globalForPrisma = globalThis as unknown as { prisma: PrismaClient };
 
