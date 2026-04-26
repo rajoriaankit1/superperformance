@@ -1,12 +1,16 @@
 "use client";
+import PaymentButton from "@/components/PaymentButton";
+import { useRouter } from "next/navigation";
+
 const plans = [
   {
     name: "Explorer",
     price: "Free",
     period: "",
-    desc: "Get started. Learn the basics and explore our free tools.",
+    desc: "Learn the basics. Explore our methodology for free.",
     featured: false,
     cta: "Start Free",
+    plan: null,
     features: [
       { text: "5 free educational articles/month", included: true },
       { text: "Basic Stage 2 screener (limited)", included: true },
@@ -26,6 +30,7 @@ const plans = [
     featured: true,
     popular: true,
     cta: "Start 7-Day Free Trial",
+    plan: "momentum",
     features: [
       { text: "All free features", included: true },
       { text: "Weekly watchlist (5–8 NSE/BSE picks)", included: true },
@@ -44,6 +49,7 @@ const plans = [
     desc: "The full experience for traders committed to mastering the system.",
     featured: false,
     cta: "Become a Champion",
+    plan: "champion",
     features: [
       { text: "Everything in Momentum", included: true },
       { text: "Daily pre-market scan report", included: true },
@@ -58,6 +64,8 @@ const plans = [
 ];
 
 export default function Pricing() {
+  const router = useRouter();
+
   return (
     <section id="pricing" style={{ padding: "100px 5%", background: "var(--navy-2)", borderTop: "1px solid var(--border)" }}>
       <div style={{ maxWidth: 1000, margin: "0 auto" }}>
@@ -92,7 +100,6 @@ export default function Pricing() {
               onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.transform = "translateY(-4px)"; }}
               onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.transform = "translateY(0)"; }}
             >
-              {/* Popular Badge */}
               {"popular" in plan && plan.popular && (
                 <div style={{
                   position: "absolute", top: -14, left: "50%", transform: "translateX(-50%)",
@@ -106,7 +113,6 @@ export default function Pricing() {
                 {plan.name}
               </div>
 
-              {/* Price */}
               <div style={{ display: "flex", alignItems: "baseline", gap: 4, marginBottom: 6 }}>
                 {plan.price === "Free" ? (
                   <span style={{ fontFamily: "var(--font-space)", fontSize: "2.8rem", fontWeight: 800, lineHeight: 1 }}>Free</span>
@@ -123,7 +129,6 @@ export default function Pricing() {
                 {plan.desc}
               </p>
 
-              {/* Features */}
               <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: 11, marginBottom: 30 }}>
                 {plan.features.map((f, fi) => (
                   <li key={fi} style={{ display: "flex", alignItems: "flex-start", gap: 10, fontSize: "0.85rem", color: f.included ? "var(--grey-1)" : "var(--grey-2)", opacity: f.included ? 1 : 0.5 }}>
@@ -135,34 +140,27 @@ export default function Pricing() {
                 ))}
               </ul>
 
-              {/* CTA */}
-              <a href="#" style={{
-                display: "block", textAlign: "center",
-                background: plan.featured ? "var(--gold)" : "transparent",
-                color: plan.featured ? "#000" : "#fff",
-                border: plan.featured ? "none" : "1.5px solid var(--border-2)",
-                fontFamily: "var(--font-space)", fontWeight: 700, fontSize: "0.9rem",
-                padding: "13px 0", borderRadius: 9, textDecoration: "none",
-                transition: "all 0.2s",
-              }}
-                onMouseEnter={e => {
-                  if (plan.featured) { e.currentTarget.style.background = "var(--gold-2)"; }
-                  else { e.currentTarget.style.borderColor = "var(--gold)"; e.currentTarget.style.color = "var(--gold)"; }
-                  e.currentTarget.style.transform = "translateY(-1px)";
+              {/* CTA — PaymentButton for paid, router for free */}
+              {plan.plan ? (
+                <PaymentButton plan={plan.plan as "momentum" | "champion"} label={plan.cta} featured={plan.featured} />
+              ) : (
+                <button onClick={() => router.push("/login")} style={{
+                  display: "block", width: "100%", textAlign: "center",
+                  background: "transparent", color: "#fff",
+                  border: "1.5px solid var(--border-2)",
+                  fontFamily: "var(--font-space)", fontWeight: 700, fontSize: "0.9rem",
+                  padding: "13px 0", borderRadius: 9, cursor: "pointer", transition: "all 0.2s",
                 }}
-                onMouseLeave={e => {
-                  if (plan.featured) { e.currentTarget.style.background = "var(--gold)"; }
-                  else { e.currentTarget.style.borderColor = "var(--border-2)"; e.currentTarget.style.color = "#fff"; }
-                  e.currentTarget.style.transform = "translateY(0)";
-                }}
-              >{plan.cta}</a>
+                  onMouseEnter={e => { e.currentTarget.style.borderColor = "var(--gold)"; e.currentTarget.style.color = "var(--gold)"; }}
+                  onMouseLeave={e => { e.currentTarget.style.borderColor = "var(--border-2)"; e.currentTarget.style.color = "#fff"; }}
+                >{plan.cta}</button>
+              )}
             </div>
           ))}
         </div>
 
-        {/* Bottom note */}
         <p style={{ textAlign: "center", fontSize: "0.8rem", color: "var(--grey-2)", marginTop: 28 }}>
-          All plans include GST. Payments via Razorpay — UPI, cards, netbanking accepted. Cancel anytime.
+          All plans include GST · Payments via Razorpay — UPI, cards, netbanking accepted · Cancel anytime
         </p>
       </div>
     </section>
