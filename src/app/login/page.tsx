@@ -53,7 +53,8 @@ export default function LoginPage() {
   }
 
   async function handleGoogle() {
-    setError("Google login coming soon. Please use email & password for now.");
+    setLoading(true);
+    await signIn("google", { callbackUrl: "/dashboard" });
   }
 
   return (
