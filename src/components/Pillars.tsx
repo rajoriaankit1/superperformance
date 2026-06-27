@@ -2,21 +2,21 @@
 const pillars = [
   {
     icon: "📚",
-    title: "SEPA Education",
-    desc: "Learn the complete Specific Entry Point Analysis system adapted for Indian stocks — from Stage Analysis to VCP pattern recognition.",
-    features: ["Stage 1–4 analysis with NSE examples", "VCP pattern identification", "Risk management & position sizing", "Real Indian multibagger case studies"],
+    title: "The Super Performance Method",
+    desc: "Learn the complete method adapted for Indian stocks — from Stage Analysis to Compression Breakout pattern recognition.",
+    features: ["Stage 1–4 analysis with NSE examples", "Compression Breakout identification", "Risk management & position sizing", "Real Indian multibagger case studies"],
   },
   {
     icon: "🔍",
     title: "Live NSE/BSE Screener",
-    desc: "Our proprietary screener filters thousands of Indian stocks down to only those meeting strict Minervini Trend Template criteria.",
-    features: ["Stage 2 momentum filter", "VCP contraction detector", "Relative Strength (RS) rating", "EPS & revenue growth filter"],
+    desc: "Our proprietary screener filters thousands of Indian stocks down to only those meeting the strict Trend Qualifier Checklist.",
+    features: ["Stage 2 momentum filter", "Compression contraction detector", "Relative Strength (RS) rating", "EPS & revenue growth filter"],
   },
   {
     icon: "📋",
-    title: "Weekly Watchlist",
-    desc: "Every weekend, get a curated list of 5–8 Indian stocks in perfect Stage 2 VCP setups — with entry, stop-loss, and target levels.",
-    features: ["Entry zone & pivot point", "Stop-loss placement", "Risk/reward analysis", "Why this stock qualifies (full SEPA score)"],
+    title: "Historical Case Studies",
+    desc: "Study curated past examples of Indian stocks that formed Stage 2 Compression Breakout setups — using price data at least 3 months old, so you learn how to define your own entry, stop and risk.",
+    features: ["How to read the pivot point", "How to place your own stop-loss", "Risk/reward analysis", "Why this stock qualified (full method breakdown)"],
   },
   {
     icon: "🧠",
@@ -33,7 +33,7 @@ const pillars = [
   {
     icon: "🎓",
     title: "Structured Courses",
-    desc: "From complete beginner to advanced breakout trader — our courses walk you through every step of the SEPA system with Indian examples.",
+    desc: "From complete beginner to advanced breakout trader — our courses walk you through every step of the method with Indian examples.",
     features: ["Beginner to advanced levels", "Video lessons + workbooks", "Quizzes & self-assessments", "Certificate of completion"],
   },
 ];

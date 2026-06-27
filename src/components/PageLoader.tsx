@@ -105,7 +105,7 @@ export default function PageLoader() {
           fontWeight: 700,
           marginTop: 14,
         }}>
-          Initialising SEPA System
+          Initialising the Super Performance Method
         </div>
       </div>
 

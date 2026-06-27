@@ -1,9 +1,9 @@
 "use client";
 
 const rows = [
-  { sym: "DIXON", setup: "VCP · Stage 2", rs: 94, trend: "Stage 2 ↑", spark: [40, 38, 42, 44, 41, 45, 48, 46, 52, 58, 62, 68, 72] },
+  { sym: "DIXON", setup: "Compression Breakout · Stage 2", rs: 94, trend: "Stage 2 ↑", spark: [40, 38, 42, 44, 41, 45, 48, 46, 52, 58, 62, 68, 72] },
   { sym: "CDSL", setup: "Cup & Handle", rs: 89, trend: "Stage 2 ↑", spark: [35, 38, 33, 36, 40, 38, 42, 46, 50, 54, 58, 62, 66] },
-  { sym: "BSE", setup: "VCP · Tight", rs: 92, trend: "Stage 2 ↑", spark: [42, 40, 44, 41, 43, 45, 48, 52, 55, 60, 64, 68, 74] },
+  { sym: "BSE", setup: "Compression · Tight", rs: 92, trend: "Stage 2 ↑", spark: [42, 40, 44, 41, 43, 45, 48, 52, 55, 60, 64, 68, 74] },
   { sym: "MCX", setup: "Stage 2 Breakout", rs: 85, trend: "Stage 2 ↑", spark: [38, 36, 40, 42, 41, 44, 47, 50, 53, 56, 60, 64, 70] },
   { sym: "POLYCAB", setup: "Pivot Setup", rs: 81, trend: "Stage 2 ↑", spark: [44, 46, 43, 47, 45, 49, 52, 55, 58, 60, 63, 66, 68] },
 ];
@@ -31,13 +31,14 @@ export default function Screener() {
 
       <div style={{ maxWidth: 1200, margin: "0 auto", position: "relative", zIndex: 1 }}>
         <div className="reveal" style={{ marginBottom: 56, maxWidth: 800 }}>
-          <div className="lux-eyebrow" style={{ marginBottom: 28 }}>Weekly Screener</div>
+          <div className="lux-eyebrow" style={{ marginBottom: 28 }}>Case Studies</div>
           <h2 className="lux-headline" style={{ marginBottom: 24 }}>
-            What the desk is <em>watching this week.</em>
+            The method, <em>on past winners.</em>
           </h2>
           <p className="lux-sub" style={{ maxWidth: 640 }}>
-            Every Sunday, our scanner runs the trend template against 200+ NSE/BSE stocks.
-            Only the names that pass all eight points make it into the watchlist.
+            These are historical teaching examples — we apply the Trend Qualifier Checklist to NSE/BSE
+            names using price data at least 3 months old, so you can study how the rules read in hindsight.
+            Past educational case studies only — not current calls or recommendations.
           </p>
         </div>
 
@@ -77,21 +78,21 @@ export default function Screener() {
                   width: 5, height: 5, background: "var(--emerald)",
                   borderRadius: "50%", animation: "pulseGold 1.4s ease infinite",
                 }} />
-                Live
+                Historical · Education only
               </span>
               <div style={{
                 fontFamily: "var(--font-serif)",
                 fontSize: "1.2rem",
                 color: "var(--warm-white)",
                 fontWeight: 400,
-              }}>This Week&apos;s Watchlist</div>
+              }}>Historical Case Studies</div>
             </div>
             <div style={{
               fontFamily: "var(--font-mono)",
               fontSize: "0.7rem",
               color: "var(--grey)",
               letterSpacing: "0.1em",
-            }}>Updated · Sunday 7 PM IST</div>
+            }}>Price data ≥ 3 months old</div>
           </div>
 
           {/* Table head */}
@@ -184,7 +185,7 @@ export default function Screener() {
             letterSpacing: "0.05em",
             textAlign: "center",
           }}>
-            Illustrative sample · Not recommendations · Not investment advice
+            Historical teaching examples (price data ≥ 3 months old) · Past educational case studies, not current calls · Not recommendations · Not SEBI-registered investment advice. Education &amp; research only.
           </div>
         </div>
       </div>

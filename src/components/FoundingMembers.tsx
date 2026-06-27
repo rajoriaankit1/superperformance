@@ -99,8 +99,8 @@ export default function FoundingMembers() {
             {[
               "Lifetime access to all 7 curriculum modules",
               "All future modules — added free, forever",
-              "Weekly VCP watchlist (NSE/BSE picks) — lifetime",
-              "Full Stage 2 + VCP screener — lifetime",
+              "Weekly historical case-study breakdowns — lifetime",
+              "Trend Qualifier screening tools — lifetime",
               "Private Telegram community — lifetime",
               "3 personal 1-on-1 coaching sessions",
               "Founding Member badge — recognised in community",

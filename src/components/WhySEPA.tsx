@@ -2,12 +2,12 @@
 import Tilt3D from "./Tilt3D";
 
 const rows = [
-  { feature: "Entry logic", sepa: "Specific entry point with VCP breakout", others: "Random tips, gut feel" },
+  { feature: "Entry logic", sepa: "Rule-based entry with a Compression Breakout", others: "Random tips, gut feel" },
   { feature: "Risk management", sepa: "Stop-loss defined before every trade", others: "Hope-based exits" },
   { feature: "Market timing", sepa: "Only trade in confirmed uptrends", others: "Trade in all conditions" },
   { feature: "Stock selection", sepa: "RS Rating + Stage 2 + Volume filter", others: "News, rumours, operator calls" },
   { feature: "Position sizing", sepa: "1–2% max risk per trade rule", others: "All-in gambles" },
-  { feature: "Track record", sepa: "Based on 2× US Investing Champion results", others: "Anonymous, unverified claims" },
+  { feature: "Methodology", sepa: "A rule-based growth-stock method, refined for NSE & BSE", others: "Anonymous, unverified claims" },
   { feature: "Education", sepa: "You learn the system — trade independently", others: "You stay dependent on the tipster" },
 ];
 
@@ -35,7 +35,7 @@ export default function WhySEPA() {
       <div style={{ maxWidth: 900, margin: "0 auto", position: "relative", zIndex: 1 }}>
         {/* Header */}
         <div className="reveal" style={{ textAlign: "center", marginBottom: 56 }}>
-          <div className="section-label">Why SEPA?</div>
+          <div className="section-label">Why this method?</div>
           <h2 style={{ fontSize: "clamp(2rem,4vw,3.2rem)", marginBottom: 14 }}>
             System vs. <span className="shimmer-text">Speculation</span>
           </h2>
@@ -47,7 +47,7 @@ export default function WhySEPA() {
             lineHeight: 1.75,
           }}>
             Most Indian traders lose money not because markets are unfair — but because they trade without a system.
-            Here&apos;s how SEPA changes that.
+            Here&apos;s how The Super Performance Method changes that.
           </p>
         </div>
 
@@ -80,7 +80,7 @@ export default function WhySEPA() {
               letterSpacing: "1.5px",
               textAlign: "center",
               fontFamily: "var(--font-bc)",
-            }}>⚡ SEPA System</div>
+            }}>⚡ The Method</div>
             <div style={{
               fontSize: "0.72rem",
               fontWeight: 700,
@@ -150,7 +150,7 @@ export default function WhySEPA() {
         <div className="sp-grid-3" style={{ marginTop: 40 }}>
           {[
             { num: "90%", label: "of traders lose money without a systematic approach", icon: "📉" },
-            { num: "2×", label: "US Investing Champion — the methodology behind SEPA", icon: "🏆" },
+            { num: "1", label: "rule-based framework, built by a working trader + Chartered Accountant", icon: "🎓" },
             { num: "₹0", label: "to start — no credit card required for free plan", icon: "🎯" },
           ].map((s, i) => (
             <Tilt3D

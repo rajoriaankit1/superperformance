@@ -2,7 +2,7 @@
 
 const items = [
   {
-    quote: "The discipline of the watchlist is what changed my trading. I stopped guessing and started executing.",
+    quote: "The discipline of the method and its case studies is what changed my trading. I stopped guessing and started executing.",
     name: "Founding Trader · Bengaluru",
     role: "Pro Desk Member",
     stars: 5,
@@ -14,7 +14,7 @@ const items = [
     stars: 5,
   },
   {
-    quote: "I lost money for 3 years on Telegram tips. One month into the trend template approach I understood what I was missing.",
+    quote: "I lost money for 3 years on Telegram tips. One month into the method I understood what I was missing.",
     name: "Founding Trader · Pune",
     role: "Pro Desk Member",
     stars: 5,

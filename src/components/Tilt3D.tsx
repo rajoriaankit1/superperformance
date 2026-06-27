@@ -61,7 +61,12 @@ export default function Tilt3D({
         position: "relative",
         transformStyle: "preserve-3d",
         transform: `perspective(1200px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) scale(${hovering ? scale : 1})`,
-        transition: hovering ? "transform 0.12s cubic-bezier(0.25, 1, 0.5, 1)" : "transform 0.5s cubic-bezier(0.25, 1, 0.5, 1)",
+        // Longhand (not the `transition` shorthand) so this never collides with a
+        // caller's inline `transitionDelay` from the .reveal stagger — mixing
+        // shorthand + longhand and updating on rerender triggers a React warning.
+        transitionProperty: "transform",
+        transitionDuration: hovering ? "0.12s" : "0.5s",
+        transitionTimingFunction: "cubic-bezier(0.25, 1, 0.5, 1)",
         willChange: "transform",
         ...style,
       }}

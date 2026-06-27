@@ -3,14 +3,14 @@ import Tilt3D from "./Tilt3D";
 
 const cards = [
   {
-    title: "Trend Template",
+    title: "Trend Qualifier Checklist",
     desc: "An 8-point checklist filters every stock — 50/150/200 MA alignment, 52-week proximity, RS Rating. Only the strongest qualify. No exceptions.",
     icon: "▲",
     tag: "Filter",
   },
   {
-    title: "VCP Setups",
-    desc: "Volatility Contraction Pattern. The signature setup of the world's most-disciplined growth traders. Tightening price, drying volume, precise pivot.",
+    title: "Compression Breakout",
+    desc: "The compression breakout setup. The signature setup of the world's most-disciplined growth traders. Tightening price, drying volume, precise pivot.",
     icon: "◈",
     tag: "Entry",
   },
@@ -67,8 +67,8 @@ export default function TheMethod() {
             Four pillars. <em>Zero opinions.</em>
           </h2>
           <p className="lux-sub" style={{ maxWidth: 640 }}>
-            Every setup we publish passes the same four filters — the same ones used by
-            <em style={{ color: "var(--warm-white)", fontStyle: "normal", fontWeight: 500 }}> 2× US Investing Champion Mark Minervini</em> — adapted for the rhythm of NSE &amp; BSE.
+            Every setup we study passes the same four filters —
+            <em style={{ color: "var(--warm-white)", fontStyle: "normal", fontWeight: 500 }}> a disciplined, rule-based growth-stock method</em>, refined for the rhythm of NSE &amp; BSE.
           </p>
         </div>
 

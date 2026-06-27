@@ -23,8 +23,8 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   title: "Super Performance Stocks · Momentum & Growth Trading Education for India",
-  description: "Education-first momentum trading platform built on the champion growth-stock method — Trend Template, VCP, Relative Strength. For Indian markets (NSE & BSE). Not tips. Not advice.",
-  keywords: "VCP pattern India, Stage Analysis NSE, breakout stocks India, momentum trading NSE BSE, growth stock trading India, trend template",
+  description: "Education-first momentum trading education built on a rule-based growth-stock method, refined for NSE & BSE — the Trend Qualifier Checklist, Compression Breakout setups, Relative Strength. For Indian markets. Not tips. Not advice.",
+  keywords: "Compression Breakout India, Stage Analysis NSE, breakout stocks India, momentum trading NSE BSE, growth stock trading India, Trend Qualifier Checklist",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

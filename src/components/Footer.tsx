@@ -2,8 +2,8 @@
 
 const footerLinks: Record<string, { label: string; href: string; soon?: boolean }[]> = {
   Method: [
-    { label: "Trend Template", href: "#method" },
-    { label: "VCP Setups", href: "#method" },
+    { label: "Trend Qualifier Checklist", href: "#method" },
+    { label: "Compression Breakout", href: "#method" },
     { label: "Relative Strength", href: "#method" },
     { label: "Risk First", href: "#method" },
   ],
@@ -11,7 +11,7 @@ const footerLinks: Record<string, { label: string; href: string; soon?: boolean 
     { label: "Weekly Screener", href: "#screener" },
     { label: "Risk Calculator", href: "#risk-calc" },
     { label: "Setup Library", href: "#", soon: true },
-    { label: "Watchlist Archive", href: "#", soon: true },
+    { label: "Case-Study Library", href: "#", soon: true },
   ],
   Desk: [
     { label: "Membership", href: "#pricing" },
@@ -67,8 +67,8 @@ export default function Footer() {
               maxWidth: 280,
               marginBottom: 24,
             }}>
-              India&apos;s research desk for momentum &amp; growth-stock trading — built on the
-              champion playbook, applied to NSE &amp; BSE. Education-first. Never tips.
+              India&apos;s research desk for momentum &amp; growth-stock trading — a rule-based
+              growth-stock method, refined for NSE &amp; BSE. Education-first. Never tips.
             </p>
 
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
@@ -177,14 +177,16 @@ export default function Footer() {
             fontFamily: "var(--font-body)",
           }}>
             Super Performance Stocks is an <strong style={{ color: "var(--warm-white)" }}>EDUCATION and RESEARCH platform only</strong>.
-            We are <strong style={{ color: "var(--gold)" }}>NOT SEBI-registered investment advisors</strong>.
-            Nothing on this site constitutes investment advice, a recommendation,
-            a solicitation, or an offer to buy or sell any security. All watchlists,
-            screener outputs, charts, and educational content are for illustrative
-            and educational purposes only. Trading and investing in the stock market
-            involves substantial risk including the loss of principal. Past performance
-            is not indicative of future results. Always do your own research and
-            consult a SEBI-registered investment advisor before taking any position.
+            We are <strong style={{ color: "var(--gold)" }}>NOT a SEBI-registered Investment Adviser or Research Analyst</strong>.
+            Nothing on this site is investment advice, or a buy, sell or hold
+            recommendation. We do not provide tips, targets, model portfolios or
+            guaranteed returns. Any securities named anywhere on this platform are
+            historical teaching examples only, discussed using price data that is at
+            least 3 months old, and are not current recommendations. Trading and
+            investing in securities is subject to market risks including the loss of
+            principal. Past performance is not indicative of future results. Always do
+            your own research and consult a SEBI-registered investment adviser before
+            taking any position.
           </p>
         </div>
 

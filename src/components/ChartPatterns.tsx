@@ -44,8 +44,8 @@ export default function ChartPatterns() {
         {/* Pattern cards */}
         <div className="sp-grid-3">
           <PatternCard
-            title="VCP"
-            subtitle="Volatility Contraction Pattern"
+            title="Compression Breakout"
+            subtitle="Volatility contraction setup"
             desc="Price tightens in 3–5 contractions with declining volume. The breakout above the pivot on high volume is the entry."
             tag="High Accuracy"
             tagColor="var(--gold)"

@@ -7,7 +7,7 @@ const masters = [
     years: "1990s–Present",
     title: "2× US Investing Champion",
     quote: "Every great trade starts with a great setup. Never trade without one.",
-    key: "SEPA Methodology — Stage Analysis, VCP, Trend Template",
+    key: "Momentum method — stage analysis, compression breakouts, trend qualification",
     color: "#C9A84C",
   },
   {

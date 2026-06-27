@@ -47,8 +47,8 @@ export default async function Dashboard() {
         {/* Feature Cards */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 18, marginBottom: 36 }}>
           {[
-            { icon: "📋", title: "Weekly Watchlist", desc: isPaid ? "This week's 7 VCP setups are ready" : "Upgrade to access weekly picks", locked: !isPaid, href: "#" },
-            { icon: "🔍", title: "NSE/BSE Screener", desc: isPaid ? "Run Stage 2 + VCP scan now" : "Upgrade to access full screener", locked: !isPaid, href: "#" },
+            { icon: "📋", title: "Weekly Case Study", desc: isPaid ? "This week's historical breakdown is ready" : "Upgrade to access weekly case studies", locked: !isPaid, href: "#" },
+            { icon: "🔍", title: "Trend Qualifier screen (run your own)", desc: isPaid ? "Run your own Trend Qualifier screen now" : "Upgrade to access the full screening tools", locked: !isPaid, href: "#" },
             { icon: "📚", title: "Learning Center", desc: "Free lessons available — keep learning", locked: false, href: "#" },
           ].map((item, i) => (
             <div key={i} style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: 14, padding: 24, position: "relative", overflow: "hidden" }}>
@@ -76,12 +76,12 @@ export default async function Dashboard() {
                   {isPaid ? "Upgrade to Champion" : "Unlock Everything"}
                 </div>
                 <h2 style={{ fontSize: "1.5rem", marginBottom: 10 }}>
-                  {isPaid ? "Get Daily Scans + 1-on-1 Coaching" : "Access Weekly Watchlist + Full Screener"}
+                  {isPaid ? "Get Daily Scans + 1-on-1 Coaching" : "Access Historical Case Studies + Trend Qualifier Tools"}
                 </h2>
                 <p style={{ fontSize: "0.88rem", color: "var(--grey-1)", lineHeight: 1.7 }}>
                   {isPaid
                     ? "Champion members get daily pre-market scan reports, monthly 1-on-1 sessions, full course library, and annual workshop access."
-                    : "Momentum members get 5–8 curated Indian stock picks every Sunday, full Stage 2 + VCP screener, and private Telegram access."}
+                    : "Momentum members get weekly historical case studies (price data at least 3 months old, framed as past educational examples), the full Trend Qualifier screening tools to run your own scans, and private Telegram access. Education-first. Never tips."}
                 </p>
               </div>
               <div style={{ minWidth: 200 }}>

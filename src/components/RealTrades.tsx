@@ -13,14 +13,14 @@ const trades = [
     current: "₹3,400",
     gain: "+25%",
     duration: "~2 months",
-    note: "Bought on horizontal resistance breakout. Volume confirmed.",
+    note: "Textbook horizontal resistance breakout. Volume confirmed the move.",
   },
   {
     stock: "BSE Ltd",
     fullName: "Bombay Stock Exchange Limited",
     exchange: "NSE",
     image: "/trades/bse-breakout.png",
-    setup: "VCP + Stage 2",
+    setup: "Compression Breakout",
     entry: "~₹3,000",
     current: "₹4,200",
     gain: "+40%",
@@ -53,10 +53,10 @@ export default function RealTrades() {
       <div style={{ maxWidth: 1100, margin: "0 auto", position: "relative", zIndex: 1 }}>
         {/* Header */}
         <div className="reveal" style={{ textAlign: "center", marginBottom: 56 }}>
-          <div className="section-label">Real Trades · Real Method</div>
+          <div className="section-label">Historical Case Studies · The Method in Hindsight</div>
           <h2 style={{ fontSize: "clamp(2rem,4vw,3.2rem)", marginBottom: 16, lineHeight: 1 }}>
             I Don&apos;t Teach Theory.<br />
-            <span className="shimmer-text">I Show My Charts.</span>
+            <span className="shimmer-text">I Study Real Charts.</span>
           </h2>
           <p style={{
             fontSize: "1rem",
@@ -65,9 +65,11 @@ export default function RealTrades() {
             margin: "0 auto",
             lineHeight: 1.75,
           }}>
-            Real Indian stocks. Real entry points. Real screenshots from my TradingView.
-            No paid actors, no fabricated returns — these are setups I actually traded
-            using the exact method I teach inside.
+            Real Indian stocks, studied in hindsight. These are past educational case
+            studies built on price data at least 3 months old — used to show how the
+            framework reads a chart. Not live calls, not current recommendations, and
+            not a record of returns. The goal is to teach you how to read these setups
+            yourself, on any stock, in any market.
           </p>
         </div>
 
@@ -92,8 +94,12 @@ export default function RealTrades() {
           <p style={{ fontSize: "0.82rem", color: "var(--grey)", lineHeight: 1.7 }}>
             <strong style={{ color: "var(--gold)" }}>Educational only.</strong>{" "}
             Past performance does not guarantee future results.
-            What I teach is the SYSTEM — how to find these setups yourself, on any stock,
-            in any market — not specific tips.
+            These are historical case studies built on price data at least 3 months old —
+            past educational examples, not live calls and not a record of returns.
+            What I teach is the SYSTEM — how to read these setups yourself, on any stock,
+            in any market — not specific tips. We make no performance or profit guarantees;
+            your results depend on your own discipline, risk management and the market.
+            Not SEBI-registered investment advice. Education &amp; research only.
           </p>
         </div>
       </div>
@@ -227,9 +233,9 @@ function TradeCard({ trade, delay }: { trade: typeof trades[0]; delay: number })
             borderTop: "1px solid var(--border)",
           }}>
             {[
-              { label: "Entry", value: trade.entry, color: "#fff" },
-              { label: "Current", value: trade.current, color: "var(--gold)" },
-              { label: "Duration", value: trade.duration, color: "var(--grey)" },
+              { label: "Pivot", value: trade.entry, color: "#fff" },
+              { label: "Later", value: trade.current, color: "var(--gold)" },
+              { label: "Window", value: trade.duration, color: "var(--grey)" },
             ].map(m => (
               <div key={m.label}>
                 <div style={{

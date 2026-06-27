@@ -82,7 +82,7 @@ export default function LoginPage() {
             {mode === "login" ? "Welcome Back" : "Create Account"}
           </h1>
           <p style={{ fontSize: "0.85rem", color: "var(--grey-1)", textAlign: "center", marginBottom: 28 }}>
-            {mode === "login" ? "Sign in to access your watchlist and screener" : "Start your free trial — no credit card needed"}
+            {mode === "login" ? "Sign in to access your case studies and learning tools" : "Start your free trial — no credit card needed"}
           </p>
 
           {/* Google Button */}

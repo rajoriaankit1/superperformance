@@ -2,9 +2,9 @@
 import { useEffect, useRef, useState } from "react";
 
 const stats = [
-  { value: 8, label: "Point Trend Template", suffix: "", duration: 1400 },
+  { value: 8, label: "Point Trend Checklist", suffix: "", duration: 1400 },
   { value: 200, label: "NSE Stocks Scanned Weekly", suffix: "+", duration: 1600 },
-  { value: 52, label: "Watchlists Per Year", suffix: "x", duration: 1500 },
+  { value: 52, label: "Case Studies / Year", suffix: "x", duration: 1500 },
   { value: 0, label: "Tips · Pure Education", suffix: "", duration: 1200, displayOverride: "No Tips" },
 ];
 

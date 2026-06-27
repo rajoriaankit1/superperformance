@@ -98,7 +98,7 @@ export default function Stats() {
           {[
             { num: "12.2 Cr+", label: "Demat accounts in India", sub: "Most without a method" },
             { num: "₹0", label: "To start learning", sub: "Modules 1 & 2 free" },
-            { num: "100", label: "Years of method", sub: "Minervini · O'Neil · Livermore" },
+            { num: "100", label: "Years of method", sub: "Tested across decades of market history" },
             { num: "NSE+BSE", label: "Indian markets only", sub: "Built for our market" },
           ].map((s, i) => (
             <div key={i} style={{

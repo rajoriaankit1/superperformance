@@ -197,17 +197,17 @@ export default function FounderSection() {
             <p style={{ marginBottom: 16 }}>
               That night I found Mark Minervini&apos;s book. Then William O&apos;Neil. Then Jesse Livermore.
               They had ONE thing in common — they traded <strong style={{ color: "#fff" }}>cash equities,
-              breakouts, VCP patterns</strong>, and they treated risk like religion.
+              breakouts, compression patterns</strong>, and they treated risk like religion.
             </p>
             <p style={{ marginBottom: 16 }}>
               I stopped options completely. Switched to cash and futures.
               Learned position sizing. Learned to lose 1-2% instead of 50%.
-              Today I run a tight book with a <strong style={{ color: "#fff" }}>50% win rate at 4-5% average return</strong>
+              Today I run a tight, rule-based book — <strong style={{ color: "#fff" }}>small fixed losses, disciplined position sizing, and the patience to let winners run</strong>
               — the math that compounds for a lifetime.
             </p>
             <p style={{ color: "var(--gold)", fontStyle: "italic", borderLeft: "2px solid var(--gold)", paddingLeft: 16, marginTop: 24 }}>
               I built Superperformance Stocks because no Indian platform teaches
-              the Minervini system to retail traders in their own language.
+              this disciplined, rule-based method to retail traders in their own language.
               I am here to make sure you never lose ₹11 Lakhs to learn what I learned.
             </p>
           </div>
@@ -223,7 +223,7 @@ export default function FounderSection() {
           }}>
             {[
               { num: "7+", label: "Years Trading", sub: "Since 2018" },
-              { num: "50%", label: "Win Rate", sub: "4-5% avg return" },
+              { num: "CA", label: "Chartered Accountant", sub: "Real fundamentals edge" },
               { num: "3", label: "NISM Certs", sub: "Derivatives · Currency · SORM" },
             ].map((s, i) => (
               <div key={i}>

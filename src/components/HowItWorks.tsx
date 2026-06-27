@@ -3,18 +3,18 @@
 const steps = [
   {
     n: "01",
-    title: "AI Scans",
-    desc: "Every weekend our scanner runs through 200+ NSE & BSE stocks — applying the 8-point trend template and looking for tightening VCP patterns.",
+    title: "Study the Scan",
+    desc: "Using price data at least 3 months old, we walk through how a scan of 200+ NSE & BSE stocks works — applying the Trend Qualifier Checklist and learning to spot tightening Compression Breakout setups.",
   },
   {
     n: "02",
     title: "We Curate",
-    desc: "A working trader reviews every shortlisted stock. Setups that pass both system AND human discretion make it into the weekly watchlist.",
+    desc: "Work through historical case studies a working trader has reviewed. Past setups that passed both system AND human discretion become teaching examples of the method in hindsight.",
   },
   {
     n: "03",
-    title: "You Get the Desk",
-    desc: "Receive the watchlist every Sunday 7 PM IST — with setup type, RS rank, entry zone, stop loss. You learn the why, not just the what.",
+    title: "You Learn the Why",
+    desc: "Study each case study to understand setup type and relative strength — and learn how to define your OWN entry, stop and risk. You learn the why, not just the what.",
   },
 ];
 

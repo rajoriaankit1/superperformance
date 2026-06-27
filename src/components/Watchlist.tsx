@@ -16,7 +16,7 @@ export default function Watchlist() {
             border: "1px solid rgba(240,165,0,0.25)", color: "var(--gold)",
             fontSize: "0.72rem", fontWeight: 700, padding: "5px 14px",
             borderRadius: 20, letterSpacing: "1.5px", textTransform: "uppercase", marginBottom: 16,
-          }}>Weekly Watchlist</div>
+          }}>Historical Case Studies</div>
 
           <h2 style={{ fontSize: "clamp(1.8rem,3vw,2.4rem)", marginBottom: 16, letterSpacing: "-0.5px" }}>
             Every Setup Explained.<br />
@@ -24,17 +24,18 @@ export default function Watchlist() {
           </h2>
 
           <p style={{ color: "var(--grey-1)", fontSize: "0.95rem", lineHeight: 1.75, marginBottom: 32 }}>
-            Every Sunday, premium members receive 5–8 hand-picked Indian stocks
-            forming VCP patterns in Stage 2 uptrends — with the full SEPA analysis,
-            exact entry zone, stop-loss, and target. No noise, only high-quality setups.
+            We break down real Indian stocks that formed Compression Breakout setups
+            in Stage 2 uptrends — using price data at least 3 months old, studied with hindsight.
+            Each case includes the full method breakdown so you can learn how to define your
+            own entry, stop and risk. Past examples for education only — never tips.
           </p>
 
           <div style={{ display: "flex", flexDirection: "column", gap: 14, marginBottom: 36 }}>
             {[
-              { icon: "📅", text: "Published every Sunday before market opens" },
-              { icon: "🎯", text: "Entry price, stop-loss, and target for every pick" },
-              { icon: "📊", text: "Full SEPA score: fundamentals + technicals + RS rating" },
-              { icon: "🔔", text: "WhatsApp/Telegram alert when stock hits pivot point" },
+              { icon: "📅", text: "Studied with hindsight using data at least 3 months old" },
+              { icon: "🎯", text: "Learn how to define your own entry, stop and risk" },
+              { icon: "📊", text: "Full method breakdown: fundamentals + technicals + RS rating" },
+              { icon: "🔔", text: "See how a base resolves around its pivot point" },
             ].map(item => (
               <div key={item.text} style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
                 <span style={{ fontSize: "1.1rem", flexShrink: 0 }}>{item.icon}</span>
@@ -51,13 +52,13 @@ export default function Watchlist() {
           }}
             onMouseEnter={e => { e.currentTarget.style.background = "var(--gold-2)"; e.currentTarget.style.transform = "translateY(-2px)"; }}
             onMouseLeave={e => { e.currentTarget.style.background = "var(--gold)"; e.currentTarget.style.transform = "translateY(0)"; }}
-          >Get This Week&apos;s Watchlist →</a>
+          >Explore the Case Studies →</a>
         </div>
 
         {/* Right — Sample Stock Card */}
         <div>
           <div style={{ marginBottom: 10, fontSize: "0.75rem", color: "var(--grey-2)", textAlign: "right", letterSpacing: "0.5px" }}>
-            SAMPLE WEEKLY PICK
+            SAMPLE CASE STUDY · DATA 3+ MONTHS OLD
           </div>
           <div style={{
             background: "var(--card)", border: "1px solid var(--border)",
@@ -88,9 +89,9 @@ export default function Watchlist() {
                   { label: "RS Rating", value: "94", color: "var(--green)" },
                   { label: "EPS Growth", value: "+68% YoY", color: "var(--green)" },
                   { label: "Base Length", value: "9 Weeks", color: "#fff" },
-                  { label: "Contractions", value: "3 VCPs", color: "var(--gold)" },
+                  { label: "Contractions", value: "3 Tightenings", color: "var(--gold)" },
                   { label: "Float", value: "Low Float", color: "#fff" },
-                  { label: "Pattern", value: "VCP ✓", color: "var(--gold)" },
+                  { label: "Pattern", value: "Compression ✓", color: "var(--gold)" },
                 ].map(m => (
                   <div key={m.label} style={{ display: "flex", flexDirection: "column", gap: 4 }}>
                     <span style={{ fontSize: "0.62rem", color: "var(--grey-2)", textTransform: "uppercase", letterSpacing: "1px" }}>{m.label}</span>
@@ -105,19 +106,19 @@ export default function Watchlist() {
                 borderRadius: 10, padding: "14px 16px", marginBottom: 16,
               }}>
                 <div style={{ fontSize: "0.65rem", color: "var(--gold)", fontWeight: 700, letterSpacing: "1px", textTransform: "uppercase", marginBottom: 8 }}>
-                  SEPA Analysis
+                  Method Breakdown
                 </div>
                 <p style={{ fontSize: "0.82rem", color: "var(--grey-1)", lineHeight: 1.65 }}>
-                  Dixon has formed a textbook 9-week VCP base with 3 contractions. Volume dried up 65% in the final week. EPS has grown 68% YoY. RS Rating of 94 shows strong relative strength vs Nifty 500. Pivot is at ₹17,450 — a close above this on 1.5× average volume triggers entry.
+                  Historical example (price data 3+ months old). In this base, Dixon formed a textbook 9-week Compression Breakout base with 3 contractions. Volume dried up 65% in the final week. EPS had grown 68% YoY. An RS Rating of 94 showed strong relative strength vs Nifty 500. The pivot sat near ₹17,450 — study how price behaved around it and how you would have defined your own entry, stop and risk. Past educational case, not a recommendation.
                 </p>
               </div>
 
-              {/* Trade Levels */}
+              {/* What to learn */}
               <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 10 }}>
                 {[
-                  { label: "Entry Zone", value: "₹17,200–17,450", color: "var(--gold)" },
-                  { label: "Stop Loss", value: "₹15,900", color: "var(--red)" },
-                  { label: "Target", value: "₹22,000+", color: "var(--green)" },
+                  { label: "Define Entry", value: "Your Pivot", color: "var(--gold)" },
+                  { label: "Define Stop", value: "Your Risk", color: "var(--red)" },
+                  { label: "Define Target", value: "Your Plan", color: "var(--green)" },
                 ].map(l => (
                   <div key={l.label} style={{
                     background: "var(--navy-3)", border: "1px solid var(--border)",
@@ -136,13 +137,13 @@ export default function Watchlist() {
               textAlign: "center", background: "rgba(240,165,0,0.02)",
             }}>
               <div style={{ fontSize: "0.78rem", color: "var(--grey-2)", marginBottom: 10 }}>
-                🔒 5 more picks this week — available to members only
+                🔒 More historical case studies — available to members only
               </div>
               <a href="#pricing" style={{
                 background: "var(--gold)", color: "#000", fontFamily: "var(--font-space)",
                 fontWeight: 700, fontSize: "0.82rem", padding: "9px 22px",
                 borderRadius: 7, textDecoration: "none", display: "inline-block",
-              }}>Unlock All Picks →</a>
+              }}>Unlock All Case Studies →</a>
             </div>
           </div>
         </div>

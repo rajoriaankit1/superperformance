@@ -8,19 +8,19 @@ const faqs = [
   },
   {
     q: "Do you guarantee profits?",
-    a: "No, and anyone who does is lying. Trading involves real risk. What we do guarantee is the SYSTEM — a rule-based framework used by the world's best growth traders. Your results depend on your discipline, your risk management, and the market you trade in.",
+    a: "No, and anyone who does is lying. Trading involves real risk. We make no performance or profit guarantees. We teach a rule-based framework; your results depend on your own discipline, risk management and the market.",
   },
   {
     q: "What's included in Pro Desk?",
-    a: "All 7 curriculum modules, the weekly NSE/BSE watchlist every Sunday 7 PM IST, the full screener, the position-size calculator (pro version), private Telegram community, and a weekly live chart session. Cancel anytime, 30-day full refund.",
+    a: "All 7 curriculum modules, a library of historical NSE/BSE case studies (built on price data at least 3 months old, framed as past educational examples), the full screener for your own study, the position-size calculator (pro version), private Telegram community, and a weekly live chart-teaching session. Cancel anytime, 30-day full refund.",
   },
   {
     q: "Can a complete beginner follow this?",
     a: "Yes — Modules 1 and 2 are designed for beginners and they are free forever. We assume zero prior knowledge. By the time you complete them you will understand market structure, stage analysis, and basic risk management.",
   },
   {
-    q: "How is the weekly watchlist generated?",
-    a: "Our scanner runs an 8-point trend template across 200+ NSE/BSE stocks every weekend, then filters for active VCP or stage-2 breakout setups. A working trader reviews the shortlist and only the strongest 5–8 names make it into the watchlist.",
+    q: "Do you give live buy/sell calls?",
+    a: "No — and that's the point. We never send tips, signals, or live buy/sell calls. Instead we teach the method through historical case studies: how the Trend Qualifier Checklist and Compression Breakout setups looked across NSE/BSE stocks, using price data at least 3 months old. You learn to define your own entry, stop and risk — so the skill stays yours, not a dependency on someone else's call.",
   },
 ];
 

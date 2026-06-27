@@ -111,9 +111,9 @@ export default function Hero() {
           maxWidth: 720,
           margin: "0 auto 16px",
         }}>
-          A research desk built on the champion growth-stock playbook —
+          A research desk built on a rule-based growth-stock playbook —
           <strong style={{ color: "var(--warm-white)", fontWeight: 500 }}>{" "}
-            Trend Template, VCP setups, Relative Strength
+            the Trend Qualifier Checklist, Compression Breakout setups, Relative Strength
           </strong>{" "}
           — for NSE &amp; BSE. <em style={{ color: "var(--gold)" }}>Education-first. Never tips.</em>
         </p>
