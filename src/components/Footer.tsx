@@ -1,176 +1,221 @@
 "use client";
+
+const footerLinks: Record<string, { label: string; href: string; soon?: boolean }[]> = {
+  Method: [
+    { label: "Trend Template", href: "#method" },
+    { label: "VCP Setups", href: "#method" },
+    { label: "Relative Strength", href: "#method" },
+    { label: "Risk First", href: "#method" },
+  ],
+  Tools: [
+    { label: "Weekly Screener", href: "#screener" },
+    { label: "Risk Calculator", href: "#risk-calc" },
+    { label: "Setup Library", href: "#", soon: true },
+    { label: "Watchlist Archive", href: "#", soon: true },
+  ],
+  Desk: [
+    { label: "Membership", href: "#pricing" },
+    { label: "Telegram", href: "#", soon: true },
+    { label: "Sunday Live Session", href: "#", soon: true },
+    { label: "WhatsApp Founder", href: "https://wa.me/917208951266" },
+  ],
+  Compliance: [
+    { label: "Disclaimer", href: "#disclaimer" },
+    { label: "Privacy", href: "#", soon: true },
+    { label: "Terms", href: "#", soon: true },
+    { label: "Refund", href: "#", soon: true },
+  ],
+};
+
 export default function Footer() {
-  const footerLinks = {
-    Learn: ["Stage Analysis", "VCP Pattern", "SEPA Explained", "Risk Management", "Trading Psychology", "Free Articles"],
-    Tools: ["NSE/BSE Screener", "Weekly Watchlist", "RS Rating Tool", "Stage 2 Scanner", "VCP Detector"],
-    Company: ["About Us", "Our Methodology", "Contact", "Privacy Policy", "Terms of Service", "Disclaimer"],
-    Community: ["Private Telegram", "Weekly Live Sessions", "Member Stories", "Trading Journal", "Refer a Trader"],
-  };
-
   return (
-    <>
-      {/* Final CTA */}
-      <section style={{
-        padding: "100px 5%", textAlign: "center",
-        background: "var(--navy-2)", borderTop: "1px solid var(--border)",
-        position: "relative", overflow: "hidden",
-      }}>
-        <div style={{
-          position: "absolute", top: 0, left: "50%", transform: "translateX(-50%)",
-          width: 600, height: 300, pointerEvents: "none",
-          background: "radial-gradient(ellipse, rgba(240,165,0,0.07) 0%, transparent 70%)",
-        }} />
+    <footer style={{
+      background: "var(--obsidian-2)",
+      borderTop: "1px solid var(--border)",
+      padding: "80px 5% 32px",
+      position: "relative",
+    }}>
+      <div style={{ maxWidth: 1200, margin: "0 auto" }}>
 
-        <div style={{ position: "relative", zIndex: 1 }}>
-          <div style={{
-            display: "inline-block", background: "rgba(240,165,0,0.1)",
-            border: "1px solid rgba(240,165,0,0.25)", color: "var(--gold)",
-            fontSize: "0.72rem", fontWeight: 700, padding: "5px 14px",
-            borderRadius: 20, letterSpacing: "1.5px", textTransform: "uppercase", marginBottom: 20,
-          }}>Join 1,000+ Indian Traders</div>
+        {/* Grid */}
+        <div className="sp-grid-footer" style={{ marginBottom: 56 }}>
 
-          <h2 style={{ fontSize: "clamp(2rem,4vw,3rem)", marginBottom: 18, letterSpacing: "-0.5px", maxWidth: 620, margin: "0 auto 18px" }}>
-            India Has 14 Crore Investors.<br />
-            <span style={{
-              background: "linear-gradient(135deg, var(--gold) 0%, var(--gold-2) 100%)",
-              WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent",
-            }}>Be Part of the 1% with a System.</span>
-          </h2>
-
-          <p style={{ fontSize: "1rem", color: "var(--grey-1)", maxWidth: 480, margin: "0 auto 40px", lineHeight: 1.7 }}>
-            Stop taking random tips. Stop gambling. Start trading with the same
-            methodology used by a 2× US Investing Champion — built for Indian markets.
-          </p>
-
-          <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap" }}>
-            <a href="#pricing" style={{
-              background: "var(--gold)", color: "#000", fontFamily: "var(--font-space)",
-              fontWeight: 700, fontSize: "1rem", padding: "15px 32px",
-              borderRadius: 9, textDecoration: "none", display: "inline-flex",
-              alignItems: "center", gap: 8, transition: "all 0.2s",
-            }}
-              onMouseEnter={e => { e.currentTarget.style.background = "var(--gold-2)"; e.currentTarget.style.transform = "translateY(-2px)"; e.currentTarget.style.boxShadow = "0 10px 30px rgba(240,165,0,0.25)"; }}
-              onMouseLeave={e => { e.currentTarget.style.background = "var(--gold)"; e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = "none"; }}
-            >
-              Start Your Free Trial →
-            </a>
-            <a href="#watchlist" style={{
-              background: "transparent", color: "#fff", fontFamily: "var(--font-space)",
-              fontWeight: 600, fontSize: "1rem", padding: "14px 32px",
-              borderRadius: 9, textDecoration: "none", border: "1.5px solid var(--border-2)",
-              display: "inline-flex", alignItems: "center", gap: 8, transition: "all 0.2s",
-            }}
-              onMouseEnter={e => { e.currentTarget.style.borderColor = "var(--gold)"; e.currentTarget.style.color = "var(--gold)"; }}
-              onMouseLeave={e => { e.currentTarget.style.borderColor = "var(--border-2)"; e.currentTarget.style.color = "#fff"; }}
-            >
-              See Sample Picks
-            </a>
-          </div>
-
-          <p style={{ marginTop: 20, fontSize: "0.78rem", color: "var(--grey-2)" }}>
-            7-day free trial · No credit card required · Cancel anytime
-          </p>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer style={{ background: "var(--navy)", borderTop: "1px solid var(--border)", padding: "64px 5% 32px" }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-
-          {/* Grid */}
-          <div className="sp-grid-footer" style={{ marginBottom: 48 }}>
-
-            {/* Brand */}
-            <div>
-              <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
-                <div style={{
-                  width: 36, height: 36, background: "var(--gold)", borderRadius: 8,
-                  display: "flex", alignItems: "center", justifyContent: "center",
-                  fontFamily: "var(--font-space)", fontWeight: 800, fontSize: "1rem", color: "#000",
-                }}>SP</div>
-                <div>
-                  <div style={{ fontFamily: "var(--font-space)", fontWeight: 700, fontSize: "0.9rem" }}>SuperPerformance</div>
-                  <div style={{ fontSize: "0.6rem", color: "var(--gold)", letterSpacing: "2px", textTransform: "uppercase" }}>India</div>
-                </div>
-              </div>
-              <p style={{ fontSize: "0.84rem", color: "var(--grey-2)", lineHeight: 1.7, maxWidth: 260, marginBottom: 20 }}>
-                India&apos;s first platform for SEPA-based momentum trading. Helping Indian traders stop gambling and start winning with a proven system.
-              </p>
-              {/* Socials */}
-              <div style={{ display: "flex", gap: 8 }}>
-                {[
-                  { label: "𝕏", title: "Twitter/X" },
-                  { label: "▶", title: "YouTube" },
-                  { label: "📸", title: "Instagram" },
-                  { label: "✈", title: "Telegram" },
-                ].map(s => (
-                  <a key={s.title} href="#" title={s.title} style={{
-                    width: 36, height: 36, borderRadius: 8,
-                    background: "var(--card)", border: "1px solid var(--border)",
-                    display: "flex", alignItems: "center", justifyContent: "center",
-                    color: "var(--grey-1)", textDecoration: "none", fontSize: "0.85rem",
-                    transition: "all 0.2s",
-                  }}
-                    onMouseEnter={e => { e.currentTarget.style.borderColor = "var(--gold)"; e.currentTarget.style.color = "var(--gold)"; }}
-                    onMouseLeave={e => { e.currentTarget.style.borderColor = "var(--border)"; e.currentTarget.style.color = "var(--grey-1)"; }}
-                  >{s.label}</a>
-                ))}
-              </div>
+          {/* Brand */}
+          <div>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 20 }}>
+              <span style={{
+                width: 32, height: 32, borderRadius: 7,
+                background: "var(--grad-cta)",
+                display: "flex", alignItems: "center", justifyContent: "center",
+                fontFamily: "var(--font-serif)", fontStyle: "italic", fontWeight: 600,
+                color: "#0a0a0a", fontSize: "1.1rem",
+              }}>S</span>
+              <span style={{
+                fontFamily: "var(--font-serif)",
+                fontSize: "1.4rem",
+                color: "var(--warm-white)",
+              }}>
+                Super Performance
+                <span style={{ color: "var(--gold)", fontStyle: "italic" }}> Stocks</span>
+              </span>
             </div>
 
-            {/* Link columns */}
-            {Object.entries(footerLinks).map(([heading, links]) => (
-              <div key={heading}>
-                <h4 style={{ fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "1.5px", color: "var(--grey-2)", marginBottom: 20, fontWeight: 700 }}>
-                  {heading}
-                </h4>
-                <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: 10 }}>
-                  {links.map(link => (
-                    <li key={link}>
-                      <a href="#" style={{
-                        textDecoration: "none", color: "var(--grey-1)",
-                        fontSize: "0.85rem", transition: "color 0.2s",
-                      }}
-                        onMouseEnter={e => { e.currentTarget.style.color = "#fff"; }}
-                        onMouseLeave={e => { e.currentTarget.style.color = "var(--grey-1)"; }}
-                      >{link}</a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-
-          {/* Disclaimer */}
-          <div style={{
-            background: "var(--navy-2)", border: "1px solid var(--border)",
-            borderRadius: 8, padding: "16px 20px", marginBottom: 28,
-          }}>
-            <p style={{ fontSize: "0.73rem", color: "var(--grey-2)", lineHeight: 1.65 }}>
-              <strong style={{ color: "var(--grey-1)" }}>Disclaimer:</strong> SuperPerformance Stocks is an educational platform only. We are not SEBI registered investment advisors. All content is for educational purposes only and does not constitute financial advice. Trading in stocks involves risk. Past performance is not indicative of future results. Please consult a SEBI registered advisor before making any investment decisions.
+            <p style={{
+              fontSize: "0.88rem",
+              color: "var(--grey)",
+              lineHeight: 1.7,
+              maxWidth: 280,
+              marginBottom: 24,
+            }}>
+              India&apos;s research desk for momentum &amp; growth-stock trading — built on the
+              champion playbook, applied to NSE &amp; BSE. Education-first. Never tips.
             </p>
-          </div>
 
-          {/* Bottom bar */}
-          <div className="sp-footer-bottom" style={{
-            borderTop: "1px solid var(--border)", paddingTop: 24,
-            display: "flex", alignItems: "center", justifyContent: "space-between",
-            flexWrap: "wrap", gap: 12,
-          }}>
-            <p style={{ fontSize: "0.78rem", color: "var(--grey-2)" }}>
-              © 2025 SuperPerformanceStocks.com · All rights reserved
-            </p>
-            <div style={{ display: "flex", gap: 20 }}>
-              {["Privacy Policy", "Terms of Service", "Refund Policy"].map(l => (
-                <a key={l} href="#" style={{ fontSize: "0.78rem", color: "var(--grey-2)", textDecoration: "none", transition: "color 0.2s" }}
-                  onMouseEnter={e => { e.currentTarget.style.color = "var(--grey-1)"; }}
-                  onMouseLeave={e => { e.currentTarget.style.color = "var(--grey-2)"; }}
-                >{l}</a>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+              {[
+                { l: "𝕏", t: "X / Twitter", h: "#" },
+                { l: "▶", t: "YouTube", h: "#" },
+                { l: "📸", t: "Instagram", h: "#" },
+                { l: "✈", t: "Telegram", h: "#" },
+                { l: "🟢", t: "WhatsApp", h: "https://wa.me/917208951266" },
+              ].map((s) => (
+                <a key={s.t} href={s.h} title={s.t}
+                  target={s.h.startsWith("http") ? "_blank" : undefined}
+                  rel={s.h.startsWith("http") ? "noopener noreferrer" : undefined}
+                  style={{
+                    width: 38, height: 38, borderRadius: 999,
+                    background: "rgba(255,255,255,0.03)",
+                    border: "1px solid rgba(255,255,255,0.08)",
+                    display: "flex", alignItems: "center", justifyContent: "center",
+                    color: "var(--grey)", textDecoration: "none", fontSize: "0.95rem",
+                    transition: "all 0.3s",
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.borderColor = "var(--gold)";
+                    e.currentTarget.style.color = "var(--gold)";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)";
+                    e.currentTarget.style.color = "var(--grey)";
+                  }}
+                >{s.l}</a>
               ))}
             </div>
           </div>
+
+          {Object.entries(footerLinks).map(([heading, links]) => (
+            <div key={heading}>
+              <h4 style={{
+                fontSize: "0.66rem",
+                fontFamily: "var(--font-mono)",
+                fontWeight: 500,
+                color: "var(--gold)",
+                letterSpacing: "0.25em",
+                textTransform: "uppercase",
+                marginBottom: 22,
+              }}>{heading}</h4>
+              <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: 10 }}>
+                {links.map((link) => (
+                  <li key={link.label}>
+                    <a href={link.href}
+                      target={link.href.startsWith("http") ? "_blank" : undefined}
+                      rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                      style={{
+                        textDecoration: "none",
+                        color: link.soon ? "var(--grey-2)" : "var(--grey)",
+                        fontSize: "0.86rem",
+                        transition: "color 0.2s",
+                        opacity: link.soon ? 0.55 : 1,
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: 6,
+                      }}
+                      onMouseEnter={(e) => { if (!link.soon) e.currentTarget.style.color = "var(--warm-white)"; }}
+                      onMouseLeave={(e) => { if (!link.soon) e.currentTarget.style.color = "var(--grey)"; }}
+                      onClick={(e) => { if (link.soon) e.preventDefault(); }}
+                    >
+                      {link.label}
+                      {link.soon && (
+                        <span style={{
+                          fontSize: "0.56rem",
+                          color: "var(--gold)",
+                          fontFamily: "var(--font-mono)",
+                          letterSpacing: "0.1em",
+                          textTransform: "uppercase",
+                          border: "1px solid rgba(231,200,115,0.25)",
+                          padding: "1px 5px",
+                          borderRadius: 3,
+                        }}>Soon</span>
+                      )}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
-      </footer>
-    </>
+
+        {/* Full disclaimer */}
+        <div id="disclaimer" className="glass" style={{
+          padding: "20px 24px",
+          borderRadius: 12,
+          marginBottom: 28,
+        }}>
+          <div style={{
+            fontFamily: "var(--font-mono)",
+            fontSize: "0.65rem",
+            color: "var(--gold)",
+            letterSpacing: "0.25em",
+            textTransform: "uppercase",
+            fontWeight: 500,
+            marginBottom: 10,
+          }}>⚠ Important Disclaimer</div>
+          <p style={{
+            fontSize: "0.78rem",
+            color: "var(--grey)",
+            lineHeight: 1.7,
+            fontFamily: "var(--font-body)",
+          }}>
+            Super Performance Stocks is an <strong style={{ color: "var(--warm-white)" }}>EDUCATION and RESEARCH platform only</strong>.
+            We are <strong style={{ color: "var(--gold)" }}>NOT SEBI-registered investment advisors</strong>.
+            Nothing on this site constitutes investment advice, a recommendation,
+            a solicitation, or an offer to buy or sell any security. All watchlists,
+            screener outputs, charts, and educational content are for illustrative
+            and educational purposes only. Trading and investing in the stock market
+            involves substantial risk including the loss of principal. Past performance
+            is not indicative of future results. Always do your own research and
+            consult a SEBI-registered investment advisor before taking any position.
+          </p>
+        </div>
+
+        {/* Bottom bar */}
+        <div className="sp-footer-bottom" style={{
+          borderTop: "1px solid var(--border)",
+          paddingTop: 24,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          flexWrap: "wrap",
+          gap: 12,
+        }}>
+          <p style={{
+            fontSize: "0.76rem",
+            color: "var(--grey-2)",
+            fontFamily: "var(--font-mono)",
+            letterSpacing: "0.05em",
+          }}>
+            © 2026 Super Performance Stocks · Made with discipline in Mumbai
+          </p>
+          <p style={{
+            fontSize: "0.72rem",
+            color: "var(--grey-2)",
+            fontFamily: "var(--font-mono)",
+            letterSpacing: "0.05em",
+          }}>
+            Education platform · India
+          </p>
+        </div>
+      </div>
+    </footer>
   );
 }

@@ -1,22 +1,39 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Fraunces, Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import SessionWrapper from "@/components/SessionWrapper";
+import SmoothScroll from "@/components/SmoothScroll";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space" });
+const fraunces = Fraunces({
+  weight: ["300", "400", "500", "600"],
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+  variable: "--font-serif",
+});
+const inter = Inter({
+  weight: ["300", "400", "500", "600", "700"],
+  subsets: ["latin"],
+  variable: "--font-body",
+});
+const spaceGrotesk = Space_Grotesk({
+  weight: ["400", "500", "600"],
+  subsets: ["latin"],
+  variable: "--font-mono",
+});
 
 export const metadata: Metadata = {
-  title: "SuperPerformance Stocks | India's SEPA & VCP Trading Platform",
-  description: "India's first platform for SEPA-based momentum trading. Weekly VCP watchlists, Stage 2 screener, and expert analysis for NSE & BSE traders.",
-  keywords: "VCP pattern India, SEPA strategy India, momentum stocks NSE, Stage 2 stocks India, swing trading India",
+  title: "Super Performance Stocks · Momentum & Growth Trading Education for India",
+  description: "Education-first momentum trading platform built on the champion growth-stock method — Trend Template, VCP, Relative Strength. For Indian markets (NSE & BSE). Not tips. Not advice.",
+  keywords: "VCP pattern India, Stage Analysis NSE, breakout stocks India, momentum trading NSE BSE, growth stock trading India, trend template",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
+    <html lang="en" className={`${fraunces.variable} ${inter.variable} ${spaceGrotesk.variable}`}>
       <body className="min-h-screen">
-        <SessionWrapper>{children}</SessionWrapper>
+        <SessionWrapper>
+          <SmoothScroll>{children}</SmoothScroll>
+        </SessionWrapper>
       </body>
     </html>
   );

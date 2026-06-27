@@ -1,105 +1,97 @@
 "use client";
-const testimonials = [
+
+const items = [
   {
+    quote: "The discipline of the watchlist is what changed my trading. I stopped guessing and started executing.",
+    name: "Founding Trader · Bengaluru",
+    role: "Pro Desk Member",
     stars: 5,
-    text: "I have been trading for 4 years but always lost money. After learning Stage Analysis and VCP from SuperPerformance, I finally understand WHY a stock moves. My first VCP trade on IREDA gave me 28% in 6 weeks.",
-    name: "Rahul S.",
-    city: "Mumbai, Maharashtra",
-    initials: "RS",
   },
   {
+    quote: "Finally a platform that teaches the WHY behind each setup, not just tips. The risk calculator alone is worth Pro.",
+    name: "Founding Trader · Mumbai",
+    role: "Pro Desk Member",
     stars: 5,
-    text: "The weekly watchlist alone is worth 10× the subscription price. Every pick comes with full reasoning — not just a stock name. I finally stopped randomly buying tips from Telegram groups.",
-    name: "Priya M.",
-    city: "Bengaluru, Karnataka",
-    initials: "PM",
   },
   {
+    quote: "I lost money for 3 years on Telegram tips. One month into the trend template approach I understood what I was missing.",
+    name: "Founding Trader · Pune",
+    role: "Pro Desk Member",
     stars: 5,
-    text: "Main pehle F&O mein bahut nuksan kiya tha. Yahan se Stage 2 concept seekha aur ab sirf quality setups lete hain. Mere portfolio ne 3 mahine mein 34% diya hai. Shukriya!",
-    name: "Vikram T.",
-    city: "Jaipur, Rajasthan",
-    initials: "VT",
-  },
-  {
-    stars: 5,
-    text: "The screener is incredibly powerful. It narrows down 5,000 NSE stocks to only 15–20 that actually meet all criteria. It saves me hours every weekend. Game changer for swing trading.",
-    name: "Anand K.",
-    city: "Pune, Maharashtra",
-    initials: "AK",
-  },
-  {
-    stars: 5,
-    text: "I was skeptical at first. But the SEPA system backed by real data convinced me. The Dixon Technologies pick they gave us ran 40% in 2 months. The analysis was spot on.",
-    name: "Deepa R.",
-    city: "Chennai, Tamil Nadu",
-    initials: "DR",
-  },
-  {
-    stars: 5,
-    text: "Best investment I made was the Champion plan. The 1-on-1 session helped me fix my entry timing. I used to buy breakouts too late — now I identify the VCP base early and wait patiently.",
-    name: "Suresh P.",
-    city: "Hyderabad, Telangana",
-    initials: "SP",
   },
 ];
 
 export default function Testimonials() {
   return (
-    <section id="community" style={{
-      padding: "100px 5%", background: "var(--navy)",
+    <section style={{
+      padding: "140px 5%",
+      background: "var(--obsidian-2)",
       borderTop: "1px solid var(--border)",
+      position: "relative",
+      overflow: "hidden",
     }}>
-      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-        {/* Header */}
-        <div style={{ textAlign: "center", marginBottom: 56 }}>
-          <div style={{
-            display: "inline-block", background: "rgba(240,165,0,0.1)",
-            border: "1px solid rgba(240,165,0,0.25)", color: "var(--gold)",
-            fontSize: "0.72rem", fontWeight: 700, padding: "5px 14px",
-            borderRadius: 20, letterSpacing: "1.5px", textTransform: "uppercase", marginBottom: 16,
-          }}>Member Results</div>
-          <h2 style={{ fontSize: "clamp(1.8rem,3.5vw,2.6rem)", marginBottom: 14, letterSpacing: "-0.5px" }}>
-            Traders Across India Are Winning
+      <div style={{ maxWidth: 1200, margin: "0 auto", position: "relative", zIndex: 1 }}>
+        <div className="reveal" style={{ textAlign: "center", marginBottom: 64 }}>
+          <div className="lux-eyebrow" style={{ marginBottom: 28, justifyContent: "center" }}>From the Desk</div>
+          <h2 className="lux-headline">
+            What members <em>are saying.</em>
           </h2>
-          <p style={{ fontSize: "1rem", color: "var(--grey-1)", maxWidth: 480, margin: "0 auto", lineHeight: 1.7 }}>
-            From Mumbai to Jaipur — Indian traders are replacing tips and gambling with a proven system.
-          </p>
+          <p style={{
+            fontSize: "0.74rem",
+            color: "var(--grey-2)",
+            fontFamily: "var(--font-mono)",
+            letterSpacing: "0.1em",
+            textTransform: "uppercase",
+            marginTop: 14,
+          }}>Illustrative · Founding member quotes shown anonymously</p>
         </div>
 
-        {/* Grid */}
-        <div className="sp-grid-3">
-          {testimonials.map((t, i) => (
-            <div key={i} style={{
-              background: "var(--card)", border: "1px solid var(--border)",
-              borderRadius: 14, padding: 28, transition: "all 0.3s ease",
-            }}
-              onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.borderColor = "var(--border-2)"; (e.currentTarget as HTMLDivElement).style.transform = "translateY(-3px)"; }}
-              onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.borderColor = "var(--border)"; (e.currentTarget as HTMLDivElement).style.transform = "translateY(0)"; }}
-            >
-              {/* Stars */}
-              <div style={{ color: "var(--gold)", fontSize: "0.9rem", letterSpacing: 2, marginBottom: 14 }}>
-                {"★".repeat(t.stars)}
+        <div className="sp-grid-3" style={{ gap: 24 }}>
+          {items.map((t, i) => (
+            <div key={i} className="reveal glass" style={{
+              borderRadius: 18,
+              padding: "32px 28px",
+              transitionDelay: `${i * 0.08}s`,
+              position: "relative",
+            }}>
+              <div style={{ display: "flex", gap: 3, marginBottom: 18, color: "var(--gold)", fontSize: "0.9rem" }}>
+                {Array.from({ length: t.stars }).map((_, j) => (
+                  <span key={j}>★</span>
+                ))}
               </div>
 
-              {/* Text */}
-              <p style={{ fontSize: "0.88rem", color: "var(--grey-1)", lineHeight: 1.72, marginBottom: 20, fontStyle: "italic" }}>
-                &quot;{t.text}&quot;
-              </p>
+              <blockquote style={{
+                fontFamily: "var(--font-serif)",
+                fontSize: "1.05rem",
+                color: "var(--warm-white)",
+                lineHeight: 1.55,
+                fontWeight: 400,
+                marginBottom: 20,
+                fontStyle: "italic",
+                letterSpacing: "-0.01em",
+              }}>
+                &ldquo;{t.quote}&rdquo;
+              </blockquote>
 
-              {/* Author */}
-              <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+              <div style={{
+                paddingTop: 16,
+                borderTop: "1px solid rgba(255,255,255,0.08)",
+              }}>
                 <div style={{
-                  width: 40, height: 40, borderRadius: "50%",
-                  background: "linear-gradient(135deg, var(--gold) 0%, var(--gold-2) 100%)",
-                  display: "flex", alignItems: "center", justifyContent: "center",
-                  fontFamily: "var(--font-space)", fontWeight: 700, fontSize: "0.85rem", color: "#000",
-                  flexShrink: 0,
-                }}>{t.initials}</div>
-                <div>
-                  <div style={{ fontWeight: 700, fontSize: "0.88rem" }}>{t.name}</div>
-                  <div style={{ fontSize: "0.73rem", color: "var(--grey-2)" }}>{t.city}</div>
-                </div>
+                  fontFamily: "var(--font-body)",
+                  fontSize: "0.82rem",
+                  color: "var(--warm-white)",
+                  fontWeight: 600,
+                }}>{t.name}</div>
+                <div style={{
+                  fontFamily: "var(--font-mono)",
+                  fontSize: "0.65rem",
+                  color: "var(--gold)",
+                  letterSpacing: "0.18em",
+                  textTransform: "uppercase",
+                  marginTop: 4,
+                  fontWeight: 500,
+                }}>{t.role}</div>
               </div>
             </div>
           ))}

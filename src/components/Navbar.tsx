@@ -4,11 +4,11 @@ import Link from "next/link";
 import { useSession, signOut } from "next-auth/react";
 
 const links = [
-  { label: "Learn", href: "#learn" },
+  { label: "Method", href: "#method" },
   { label: "Screener", href: "#screener" },
-  { label: "Watchlist", href: "#watchlist" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "Community", href: "#community" },
+  { label: "Risk Tool", href: "#risk-calc" },
+  { label: "Membership", href: "#pricing" },
+  { label: "FAQ", href: "#faq" },
 ];
 
 export default function Navbar() {
@@ -17,53 +17,85 @@ export default function Navbar() {
   const { data: session } = useSession();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
+    const fn = () => setScrolled(window.scrollY > 30);
+    window.addEventListener("scroll", fn);
+    return () => window.removeEventListener("scroll", fn);
   }, []);
+
+  const navStyle: React.CSSProperties = {
+    position: "fixed",
+    top: 0,
+    left: 0,
+    right: 0,
+    zIndex: 1000,
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    padding: "0 5%",
+    height: 68,
+    background: scrolled ? "rgba(7,8,9,0.85)" : "rgba(7,8,9,0.5)",
+    backdropFilter: "blur(24px) saturate(140%)",
+    WebkitBackdropFilter: "blur(24px) saturate(140%)",
+    borderBottom: scrolled ? "1px solid var(--border)" : "1px solid transparent",
+    transition: "all 0.4s cubic-bezier(0.25,1,0.5,1)",
+  };
 
   return (
     <>
-      <nav
-        style={{
-          position: "fixed", top: 0, left: 0, right: 0, zIndex: 1000,
-          display: "flex", alignItems: "center", justifyContent: "space-between",
-          padding: "0 5%", height: "70px",
-          background: scrolled ? "rgba(8,13,26,0.98)" : "rgba(8,13,26,0.85)",
-          backdropFilter: "blur(16px)",
-          borderBottom: "1px solid var(--border)",
-          boxShadow: scrolled ? "0 4px 40px rgba(0,0,0,0.4)" : "none",
-          transition: "all 0.3s ease",
-        }}
-      >
+      <nav style={navStyle}>
         {/* Logo */}
-        <Link href="/" style={{ display: "flex", alignItems: "center", gap: "10px", textDecoration: "none" }}>
-          <div style={{
-            width: 38, height: 38, background: "var(--gold)", borderRadius: 9,
-            display: "flex", alignItems: "center", justifyContent: "center",
-            fontFamily: "var(--font-space)", fontWeight: 800, fontSize: "1.1rem", color: "#000",
-          }}>SP</div>
-          <div style={{ display: "flex", flexDirection: "column", lineHeight: 1 }}>
-            <span style={{ fontFamily: "var(--font-space)", fontWeight: 700, fontSize: "0.95rem", color: "#fff" }}>
-              SuperPerformance
-            </span>
-            <span style={{ fontSize: "0.62rem", color: "var(--gold)", letterSpacing: "2.5px", textTransform: "uppercase", fontWeight: 600 }}>
-              India
-            </span>
-          </div>
+        <Link href="/" style={{
+          textDecoration: "none",
+          display: "flex",
+          alignItems: "center",
+          gap: 8,
+        }}>
+          <span style={{
+            width: 28,
+            height: 28,
+            borderRadius: 7,
+            background: "var(--grad-cta)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            fontFamily: "var(--font-serif)",
+            fontStyle: "italic",
+            fontWeight: 600,
+            color: "#0a0a0a",
+            fontSize: "1rem",
+          }}>S</span>
+          <span style={{
+            fontFamily: "var(--font-serif)",
+            fontSize: "1.2rem",
+            color: "var(--warm-white)",
+            fontWeight: 400,
+            letterSpacing: "-0.01em",
+          }}>
+            Super Performance
+            <span style={{ color: "var(--gold)", fontStyle: "italic" }}> Stocks</span>
+          </span>
         </Link>
 
-        {/* Desktop Links */}
-        <ul style={{ display: "flex", alignItems: "center", gap: 32, listStyle: "none", margin: 0 }}
-          className="hidden md:flex">
-          {links.map(l => (
+        {/* Desktop Nav */}
+        <ul className="hide-mobile" style={{
+          display: "flex",
+          gap: 32,
+          listStyle: "none",
+          alignItems: "center",
+        }}>
+          {links.map((l) => (
             <li key={l.label}>
               <a href={l.href} style={{
-                color: "var(--grey-1)", textDecoration: "none", fontSize: "0.88rem",
-                fontWeight: 500, transition: "color 0.2s",
+                color: "var(--grey)",
+                textDecoration: "none",
+                fontFamily: "var(--font-body)",
+                fontWeight: 500,
+                fontSize: "0.85rem",
+                letterSpacing: "0.02em",
+                transition: "color 0.2s",
               }}
-                onMouseEnter={e => (e.currentTarget.style.color = "#fff")}
-                onMouseLeave={e => (e.currentTarget.style.color = "var(--grey-1)")}
+                onMouseEnter={(e) => (e.currentTarget.style.color = "var(--warm-white)")}
+                onMouseLeave={(e) => (e.currentTarget.style.color = "var(--grey)")}
               >{l.label}</a>
             </li>
           ))}
@@ -71,77 +103,113 @@ export default function Navbar() {
 
         {/* CTA */}
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <span style={{
-            background: "rgba(240,165,0,0.12)", border: "1px solid var(--gold)",
-            color: "var(--gold)", fontSize: "0.68rem", fontWeight: 700,
-            padding: "3px 9px", borderRadius: 4, letterSpacing: "1px",
-          }} className="hidden md:inline">INDIA</span>
-
           {session ? (
-            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <>
               <Link href="/dashboard" style={{
-                background: "var(--card)", border: "1px solid var(--border)",
-                color: "var(--grey-1)", fontFamily: "var(--font-space)",
-                fontWeight: 600, fontSize: "0.85rem", padding: "9px 18px",
-                borderRadius: 8, textDecoration: "none",
-              }}>Dashboard</Link>
-              <button onClick={() => signOut({ callbackUrl: "/" })} style={{
-                background: "transparent", border: "1.5px solid var(--border-2)",
-                color: "var(--grey-1)", fontFamily: "var(--font-space)",
-                fontWeight: 600, fontSize: "0.85rem", padding: "8px 18px",
-                borderRadius: 8, cursor: "pointer",
-              }}>Sign Out</button>
-            </div>
-          ) : (
-            <div style={{ display: "flex", gap: 8 }}>
-              <Link href="/login" style={{
-                background: "transparent", border: "1.5px solid var(--border-2)",
-                color: "#fff", fontFamily: "var(--font-space)",
-                fontWeight: 600, fontSize: "0.88rem", padding: "9px 18px",
-                borderRadius: 8, textDecoration: "none",
-              }}>Login</Link>
-              <a href="#pricing" style={{
-                background: "var(--gold)", color: "#000", fontFamily: "var(--font-space)",
-                fontWeight: 700, fontSize: "0.88rem", padding: "10px 20px",
-                borderRadius: 8, textDecoration: "none", transition: "all 0.2s",
-                display: "inline-block",
+                fontFamily: "var(--font-body)",
+                fontWeight: 500,
+                fontSize: "0.82rem",
+                color: "var(--grey)",
+                textDecoration: "none",
+                padding: "8px 16px",
+                border: "1px solid var(--border)",
+                borderRadius: 999,
+                transition: "all 0.2s",
               }}
-                onMouseEnter={e => { e.currentTarget.style.background = "var(--gold-2)"; }}
-                onMouseLeave={e => { e.currentTarget.style.background = "var(--gold)"; }}
-              >Start Free</a>
-            </div>
+                onMouseEnter={(e) => {
+                  (e.currentTarget as HTMLAnchorElement).style.borderColor = "var(--gold)";
+                  (e.currentTarget as HTMLAnchorElement).style.color = "var(--gold)";
+                }}
+                onMouseLeave={(e) => {
+                  (e.currentTarget as HTMLAnchorElement).style.borderColor = "var(--border)";
+                  (e.currentTarget as HTMLAnchorElement).style.color = "var(--grey)";
+                }}
+              >Dashboard</Link>
+              <button onClick={() => signOut({ callbackUrl: "/" })} style={{
+                background: "none",
+                border: "none",
+                cursor: "pointer",
+                color: "var(--grey)",
+                fontFamily: "var(--font-body)",
+                fontWeight: 500,
+                fontSize: "0.82rem",
+              }}>Sign Out</button>
+            </>
+          ) : (
+            <>
+              <Link href="/login" className="hide-mobile" style={{
+                fontFamily: "var(--font-body)",
+                fontWeight: 500,
+                fontSize: "0.85rem",
+                color: "var(--grey)",
+                textDecoration: "none",
+                transition: "color 0.2s",
+              }}
+                onMouseEnter={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = "var(--warm-white)")}
+                onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = "var(--grey)")}
+              >Login</Link>
+              <a href="#pricing" className="cta-grad" style={{ padding: "10px 22px", fontSize: "0.82rem" }}>
+                Join the Desk
+              </a>
+            </>
           )}
 
           {/* Hamburger */}
-          <button onClick={() => setOpen(!open)} className="md:hidden"
-            style={{ background: "none", border: "none", cursor: "pointer", padding: 4, display: "flex", flexDirection: "column", gap: 5 }}>
-            {[0, 1, 2].map(i => (
-              <span key={i} style={{ display: "block", width: 22, height: 2, background: "#fff", borderRadius: 2 }} />
-            ))}
+          <button onClick={() => setOpen(!open)} style={{
+            background: "none",
+            border: "none",
+            cursor: "pointer",
+            display: "none",
+            flexDirection: "column",
+            gap: 5,
+            padding: 4,
+          }} id="hamburger">
+            <span style={{ display: "block", width: 22, height: 2, background: open ? "var(--gold)" : "var(--warm-white)", borderRadius: 2 }} />
+            <span style={{ display: "block", width: 16, height: 2, background: open ? "var(--gold)" : "var(--warm-white)", borderRadius: 2 }} />
+            <span style={{ display: "block", width: 22, height: 2, background: open ? "var(--gold)" : "var(--warm-white)", borderRadius: 2 }} />
           </button>
         </div>
       </nav>
 
-      {/* Mobile Nav */}
+      {/* Mobile Drawer */}
       {open && (
         <div style={{
-          position: "fixed", top: 70, left: 0, right: 0, zIndex: 999,
-          background: "var(--navy-2)", borderBottom: "1px solid var(--border)",
-          padding: "20px 5%", display: "flex", flexDirection: "column", gap: 0,
+          position: "fixed",
+          top: 68,
+          left: 0,
+          right: 0,
+          zIndex: 999,
+          background: "rgba(7,8,9,0.98)",
+          borderBottom: "1px solid var(--border)",
+          padding: "8px 5% 24px",
+          backdropFilter: "blur(24px)",
         }}>
-          {links.map(l => (
+          {links.map((l) => (
             <a key={l.label} href={l.href} onClick={() => setOpen(false)} style={{
-              color: "var(--grey-1)", textDecoration: "none", fontSize: "1rem",
-              padding: "14px 0", borderBottom: "1px solid var(--border)",
+              display: "block",
+              color: "var(--grey)",
+              textDecoration: "none",
+              fontFamily: "var(--font-body)",
+              fontWeight: 500,
+              fontSize: "0.95rem",
+              padding: "16px 0",
+              borderBottom: "1px solid var(--border)",
             }}>{l.label}</a>
           ))}
-          <a href="#pricing" style={{
-            marginTop: 16, background: "var(--gold)", color: "#000",
-            fontWeight: 700, padding: "12px 0", borderRadius: 8,
-            textDecoration: "none", textAlign: "center",
-          }}>Start Free Trial</a>
+          <a href="#pricing" className="cta-grad" style={{
+            display: "flex",
+            justifyContent: "center",
+            marginTop: 16,
+          }} onClick={() => setOpen(false)}>
+            Join the Desk
+          </a>
         </div>
       )}
+
+      <style>{`
+        #hamburger { display: none; }
+        @media (max-width: 900px) { #hamburger { display: flex !important; } }
+      `}</style>
     </>
   );
 }
