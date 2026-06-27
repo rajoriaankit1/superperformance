@@ -3,6 +3,7 @@ import Ticker from "@/components/Ticker";
 import Hero from "@/components/Hero";
 import Metrics from "@/components/Metrics";
 import TheMethod from "@/components/TheMethod";
+import FounderSection from "@/components/FounderSection";
 import Screener from "@/components/Screener";
 import RiskCalculator from "@/components/RiskCalculator";
 import HowItWorks from "@/components/HowItWorks";
@@ -20,6 +21,7 @@ export default function Home() {
       <Hero />
       <Metrics />
       <TheMethod />
+      <FounderSection />
       <Screener />
       <RiskCalculator />
       <HowItWorks />

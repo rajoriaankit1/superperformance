@@ -20,10 +20,11 @@ const footerLinks: Record<string, { label: string; href: string; soon?: boolean 
     { label: "WhatsApp Founder", href: "https://wa.me/917208951266" },
   ],
   Compliance: [
-    { label: "Disclaimer", href: "#disclaimer" },
-    { label: "Privacy", href: "#", soon: true },
-    { label: "Terms", href: "#", soon: true },
-    { label: "Refund", href: "#", soon: true },
+    { label: "Disclaimer", href: "/disclaimer" },
+    { label: "Privacy", href: "/privacy" },
+    { label: "Terms", href: "/terms" },
+    { label: "Refund", href: "/refund" },
+    { label: "Contact", href: "/contact" },
   ],
 };
 

@@ -183,8 +183,8 @@ export default function FounderSection() {
               I chased options. Margin. Leverage. Tips. Adrenaline.
             </p>
             <p style={{ marginBottom: 16 }}>
-              For a while it worked. <strong style={{ color: "#fff" }}>MTAR, BSE Ltd, Quick Heal</strong> —
-              I caught 50% to 70% moves. I thought I had it figured out.
+              For a while it worked. A few early wins on leverage, and
+              <strong style={{ color: "#fff" }}> I thought I had it all figured out.</strong>
             </p>
             <p style={{ marginBottom: 16, color: "#fff", fontWeight: 500 }}>
               Then in one stretch of options trades, I lost <strong style={{ color: "var(--gold)" }}>₹11 Lakhs</strong>.
